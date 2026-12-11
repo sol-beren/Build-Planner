@@ -124,7 +124,7 @@ details.more summary span{font-weight:400;color:var(--mut)}
 #prof{background:rgba(255,255,255,.18);color:#fff;border:0;font-weight:700;max-width:190px;padding:7px 10px;cursor:pointer}
 #prof option{color:#1a1e27;background:#fff}
 #prof:focus-visible{outline:2px solid #fff;outline-offset:1px}
-@media (max-width:520px){#prof{max-width:110px}#gen2{display:none}#nwB span{display:none}.langSel{padding:6px 4px}}
+@media (max-width:520px){#prof{max-width:110px}#gen2{display:none}#nwB{display:none}#fbB span{display:none}.langSel{padding:6px 4px}}
 @media (max-width:420px){.bar .lens{display:none}#prof{max-width:84px}.bar h1{font-size:14px}}
 @media (max-width:370px){.bar h1{display:none}#prof{max-width:110px}}
 .pfrow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--bd)}
@@ -256,7 +256,7 @@ dialog{border:1px solid var(--bd);border-radius:14px;background:var(--card);colo
 <span class="sp"></span>
 <select id="prof" title="Perfil de breed: cada um tem o próprio alvo, Pokémon, itens e árvore" aria-label="Perfil de breed"></select>
 <button class="gen" id="gen2">Gerar árvore</button>
-<button id="nwB" title="Novidades">📝<span> v5.7</span></button><button id="hlp" title="Como funciona">?<span> Ajuda</span></button>
+<button id="fbB" title="Feedback">💬<span> Feedback</span></button><button id="nwB" title="Novidades">📝<span> v5.8</span></button><button id="hlp" title="Como funciona">?<span> Ajuda</span></button>
 <select id="langSel" class="langSel" title="Idioma / Language / 语言" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="zh">中文</option></select><button id="thm" title="Alternar tema claro/escuro">🌙</button>
 </div></header>
 <div class="vbar"><div class="seg" id="viewSeg"><button type="button" data-v="main">Breed principal</button><button type="button" data-v="mini">Mini-árvore na sorte</button></div></div>
@@ -414,8 +414,17 @@ dialog{border:1px solid var(--bd);border-radius:14px;background:var(--card);colo
 <dialog id="hist" class="histD"><div class="hd"><span>Histórico de árvores</span><button class="sm" onclick="this.closest('dialog').close()">Fechar</button></div><div class="hb">
 <p class="mut" style="margin:0 0 10px">Cada mudança vira uma versão nova: árvore nova ou quadrados marcados (cliques seguidos em menos de 1 minuto ficam na mesma versão). As automáticas guardam as últimas 40; <b>★ Fixar</b> guarda para sempre.</p>
 <div id="savedBox"></div></div></dialog>
+<dialog id="fb" class="histD" data-noi18n><div class="hd"><span id="fbT">Enviar feedback</span><button class="sm" id="fbX" onclick="this.closest('dialog').close()">Fechar</button></div><div class="hb">
+<p class="mut" id="fbLead" style="margin:0 0 12px"></p>
+<div class="f"><span class="fl" id="fbTyL"></span><div class="seg" id="fbType"></div></div>
+<div class="f"><label class="fl" for="fbMsg" id="fbMsgL"></label><textarea id="fbMsg" rows="6" maxlength="1800" style="width:100%;resize:vertical;font:inherit;padding:10px 12px"></textarea></div>
+<div class="f"><label class="fl" for="fbCt" id="fbCtL"></label><input id="fbCt" maxlength="200" autocomplete="off" style="width:100%;max-width:420px"></div>
+<input id="fbHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+<label class="opt"><input type="checkbox" id="fbInf" checked><span id="fbInfL"></span></label>
+<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px"><button class="pri" id="fbSend"></button><span id="fbSt"></span></div>
+</div></dialog>
 <dialog id="notes" class="histD" data-noi18n><div class="hd"><span id="notesT">Novidades</span><button class="sm" id="notesX" onclick="this.closest('dialog').close()">Fechar</button></div><div class="hb" id="notesBody"></div></dialog>
-<dialog id="help"><div class="hd"><span>Como funciona o breed</span><button class="sm" onclick="this.closest('dialog').close()">Fechar</button></div><div class="hb">
+<dialog id="help"><div class="hd"><span>Como funciona o breed</span><span style="flex:1"></span><button class="sm" onclick="this.closest('dialog').close();renderNotes();$('notes').showModal()">📝 Novidades</button><button class="sm" onclick="this.closest('dialog').close()">Fechar</button></div><div class="hb">
 <h3>Regras básicas</h3><ul><li>Os dois pais são <b>consumidos</b> no cruzamento e precisam ser de <b>gêneros opostos</b> e do <b>mesmo grupo de ovos</b> (Ditto serve com qualquer um).</li><li>O filho sai da <b>espécie da mãe</b>. Em cada cruzamento o ♂ fica à esquerda e a ♀ à direita, como no jogo. A exceção é a linha da mãe ★ (a da esquerda, com o nome da espécie): ali a ♀ ★ fica à esquerda, porque é ela que define a espécie do filho; os ♂ só precisam ser do mesmo grupo de ovos.</li><li>Cada pai segura um item do Poder, que garante aquele IV no filho. Os IVs que os dois pais já têm em 31 passam pela média.</li><li>O gênero do filho é escolhido na Pensão (5.000 em espécies 50/50).</li></ul>
 <h3>Natureza</h3><ul><li>Com natureza específica, o pai que tem a natureza segura a <b>Pedra Eterna</b> e por isso não leva item do Poder. Por isso a árvore dobra de tamanho (ex.: 16 para 32 Pokémon base).</li><li>No começo, a mãe ★ com um IV 31 recebe a natureza de um ♂ com a natureza e Pedra Eterna (qualquer espécie do grupo de ovos, sem precisar de IV 31). Se em vez disso você tiver cadastrado uma <b>fêmea da espécie já com a natureza</b>, mesmo sem IV 31, o planejador inverte: ela segura a Pedra Eterna e um ♂ com o IV segura o item do Poder.</li><li>Depois a natureza passa de mãe para filha pela linha da mãe.</li><li>Sem natureza (opção "Qualquer"), a Pedra Eterna não é usada.</li></ul>
 <h3>Grupos de ovos</h3><ul><li>Informe os grupos de ovos da espécie desejada (em <b>Alvo</b>) e de cada Pokémon seu (ao adicionar ou em <b>Editar</b>). Pokémon com dois grupos (ex.: Monstro e Dragão) aceitam os dois.</li><li>Cada cruzamento mostra um selo: <b>✔</b> os pais dividem um grupo, <b>✖</b> incompatível, <b>?</b> falta definir o grupo de algum Pokémon.</li><li>O planejador só usa Pokémon seus que fechem compatível. Nos quadrados que faltam conseguir, aparece o grupo de ovos que o Pokémon precisa ter.</li></ul>
@@ -1701,8 +1710,11 @@ function dittoInit(){
   $('dtGo').onclick=dtGo}
 
 /*NOTES-BEGIN*/
-const APPV='5.7';
+const APPV='5.8';
 const NOTES=[
+{v:'5.8',d:'2026-12-11',pt:['Botão 💬 Feedback: o usuário manda bug, sugestão ou outro comentário direto para o criador (pelo Discord). Se o envio não funcionar, dá para abrir o relato no GitHub.','A barra de cima cabe em celulares estreitos.'],
+ en:['💬 Feedback button: users send a bug, suggestion or other comment straight to the creator (via Discord). If sending fails, they can open the report on GitHub.','The top bar fits on narrow phones.'],
+ zh:['新增 💬 反馈按钮：用户可把错误、建议或其他意见直接发送给作者（通过 Discord）。发送失败时可在 GitHub 上提交。','顶部栏适配窄屏手机。']},
 {v:'5.7',d:'2026-12-11',pt:['Notas de versão: botão 📝 na barra de cima e arquivo CHANGELOG.md no GitHub.'],
  en:['Release notes: 📝 button in the top bar and a CHANGELOG.md file on GitHub.'],
  zh:['更新日志：顶部栏的 📝 按钮，以及 GitHub 上的 CHANGELOG.md 文件。']},
@@ -1746,6 +1758,34 @@ function renderNotes(){const L=(typeof I18N!=='undefined'&&I18N.lang)||'pt',el=d
 /*NOTES-END*/
 
 $('nwB').onclick=()=>{renderNotes();$('notes').showModal()};
+/*FB-BEGIN*/
+const FBT={
+ pt:{t:'Enviar feedback',x:'Fechar',lead:'Achou um bug ou tem uma ideia? Escreva aqui. Vai direto para o criador do planejador.',ty:'Tipo',bug:'🐞 Bug',idea:'💡 Sugestão',other:'💬 Outro',msg:'Mensagem',ph:'O que aconteceu, ou o que você gostaria que tivesse. Em bug, conte o passo a passo.',ct:'Contato (opcional)',cph:'Discord ou e-mail, se quiser resposta',inf:'Incluir dados técnicos (versão, idioma, navegador e tamanho da tela)',send:'Enviar',sending:'Enviando…',ok:'✔ Enviado. Obrigado!',short:'Escreva pelo menos algumas palavras.',fail:'Não deu para enviar daqui.',gh:'Abrir no GitHub',ghT:'Você também pode relatar no GitHub (precisa de conta).'},
+ en:{t:'Send feedback',x:'Close',lead:'Found a bug or have an idea? Write it here. It goes straight to the planner\'s creator.',ty:'Type',bug:'🐞 Bug',idea:'💡 Suggestion',other:'💬 Other',msg:'Message',ph:'What happened, or what you would like to have. For bugs, describe the steps.',ct:'Contact (optional)',cph:'Discord or e-mail, if you want a reply',inf:'Include technical data (version, language, browser and screen size)',send:'Send',sending:'Sending…',ok:'✔ Sent. Thank you!',short:'Please write at least a few words.',fail:'Could not send from here.',gh:'Open on GitHub',ghT:'You can also report it on GitHub (account needed).'},
+ zh:{t:'发送反馈',x:'关闭',lead:'发现错误或有想法？请写在这里，会直接发送给规划器的作者。',ty:'类型',bug:'🐞 错误',idea:'💡 建议',other:'💬 其他',msg:'内容',ph:'发生了什么，或你希望增加什么。如果是错误，请写出操作步骤。',ct:'联系方式（可选）',cph:'Discord 或电子邮件，如需回复',inf:'附带技术信息（版本、语言、浏览器和屏幕尺寸）',send:'发送',sending:'发送中…',ok:'✔ 已发送，谢谢！',short:'请至少写几个字。',fail:'无法从这里发送。',gh:'在 GitHub 上打开',ghT:'你也可以在 GitHub 上报告（需要账号）。'}};
+const FB_REPO='https://github.com/sol-beren/Build-Planner';
+let fbType='bug';
+function fbL(){return FBT[(typeof I18N!=='undefined'&&I18N.lang)||'pt']||FBT.pt}
+function fbInfo(){return `v${APPV} · ${(typeof I18N!=='undefined'&&I18N.lang)||'pt'} · ${innerWidth}x${innerHeight} · ${navigator.userAgent}`}
+function fbRender(){const L=fbL();
+  $('fbT').textContent=L.t;$('fbX').textContent=L.x;$('fbLead').textContent=L.lead;$('fbTyL').textContent=L.ty;$('fbMsgL').textContent=L.msg;$('fbMsg').placeholder=L.ph;
+  $('fbCtL').textContent=L.ct;$('fbCt').placeholder=L.cph;$('fbInfL').textContent=L.inf;$('fbSend').textContent=L.send;
+  $('fbType').innerHTML=['bug','idea','other'].map(k=>`<button type="button" data-t="${k}" class="${k===fbType?'on':''}">${L[k]}</button>`).join('')}
+function fbGh(){const L=fbL(),m=$('fbMsg').value.trim(),title=`[${fbType}] `+(m.split('\n')[0].slice(0,70)||L.t);
+  const body=m+($('fbInf').checked?`\n\n---\n${fbInfo()}`:'');return`${FB_REPO}/issues/new?title=${encodeURIComponent(title)}&body=${encodeURIComponent(body.slice(0,6000))}`}
+async function fbSend(){const L=fbL(),st=$('fbSt'),m=$('fbMsg').value.trim();
+  if(m.length<3){st.innerHTML=`<span class="bad">${L.short}</span>`;return}
+  const b=$('fbSend');b.disabled=true;st.textContent=L.sending;
+  try{const r=await fetch('/api/feedback',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:fbType,message:m,contact:$('fbCt').value.trim(),version:APPV,lang:(typeof I18N!=='undefined'&&I18N.lang)||'pt',info:$('fbInf').checked?fbInfo():'',website:$('fbHp').value})});
+    const j=await r.json().catch(()=>({}));if(!r.ok||!j.ok)throw new Error(j.error||r.status);
+    st.innerHTML=`<span class="ok">${L.ok}</span>`;$('fbMsg').value='';$('fbCt').value=''}
+  catch(e){st.innerHTML=`<span class="bad">${L.fail}</span> <a href="${fbGh()}" target="_blank" rel="noopener">${L.gh}</a>`}
+  finally{b.disabled=false}}
+function fbInit(){$('fbB').onclick=()=>{fbRender();$('fbSt').innerHTML=`<span class="mut">${fbL().ghT} <a href="${FB_REPO}/issues" target="_blank" rel="noopener">GitHub</a></span>`;$('fb').showModal();setTimeout(()=>$('fbMsg').focus(),50)};
+  $('fbType').onclick=e=>{const b=e.target.closest('[data-t]');if(!b)return;fbType=b.dataset.t;fbRender()};$('fbSend').onclick=fbSend}
+/*FB-END*/
+
+fbInit();
 init();dittoInit();miniInit();csvInit();renderInv();try{$('optD').open=!!(ALL1||ALL2||xtra)}catch(e){}
 // restaura a árvore da última vez
 try{const s=JSON.parse(localStorage.getItem(TKEY)||'null');

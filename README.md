@@ -1,6 +1,6 @@
 # Breed Planner – PokeMMO
 
-**Planejador de Breed** · versão 5.7
+**Planejador de Breed** · versão 5.8
 
 Ferramenta de uma página só (HTML puro, sem instalação e sem servidor) para planejar árvores de breed de IVs no PokeMMO e em servidores com as mesmas regras.
 
@@ -18,6 +18,7 @@ Ferramenta de uma página só (HTML puro, sem instalação e sem servidor) para 
 - **CSV do jogo**: importe o CSV exportado pelo jogo para trazer os seus Pokémon com os IVs reais, escolhendo de quais abas. Os Pokémon usados na árvore ganham números (001, 002…) e você baixa um CSV com esses apelidos para enviar no jogo.
 - **Mini-árvore na sorte**: para tentar um 2x31 a 4x31 gastando menos itens, com a chance de cada cruzamento.
 - **Backup**: exporta e restaura tudo (todos os perfis) em texto ou arquivo.
+- **Feedback**: botão 💬 para o usuário mandar bug ou sugestão direto para um canal do Discord.
 
 Tudo fica salvo só no seu navegador (localStorage). Nada é enviado para servidor nenhum.
 
@@ -41,6 +42,16 @@ Abra o `index.html` no navegador, ou acesse a versão publicada.
 
 A cada push no GitHub, a Vercel publica a versão nova sozinha.
 
+### Ligar o feedback (Discord)
+
+O botão 💬 Feedback manda as mensagens para um canal do seu Discord pela função `api/feedback.js`.
+
+1. No Discord: configurações do canal → **Integrações** → **Webhooks** → **Novo webhook** → **Copiar URL do webhook**.
+2. Na Vercel: o projeto → **Settings** → **Environment Variables** → nome `DISCORD_WEBHOOK_URL`, valor = a URL copiada → **Save**.
+3. Em **Deployments**, clique em **Redeploy** no último deploy.
+
+A URL do webhook fica só na Vercel, nunca no código. Sem ela (ou abrindo o `index.html` direto do computador), o botão oferece abrir o relato como issue no GitHub.
+
 ## Notas de versão
 
 Veja o [CHANGELOG.md](CHANGELOG.md), ou o botão 📝 na barra de cima do planejador.
@@ -49,6 +60,7 @@ Veja o [CHANGELOG.md](CHANGELOG.md), ou o botão 📝 na barra de cima do planej
 
 ```
 index.html     o planejador inteiro (HTML, CSS e JavaScript)
+api/feedback.js  recebe o feedback e manda para o Discord (função da Vercel)
 vercel.json    configuração da Vercel (site estático)
 CHANGELOG.md   notas de versão
 README.md      este arquivo

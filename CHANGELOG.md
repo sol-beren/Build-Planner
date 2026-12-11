@@ -2,6 +2,11 @@
 
 As mesmas notas aparecem no planejador, no botão 📝 da barra de cima (em português, inglês e chinês).
 
+## v5.8 — 2026-12-11
+
+- Botão 💬 Feedback: o usuário manda bug, sugestão ou outro comentário direto para o criador (pelo Discord). Se o envio não funcionar, dá para abrir o relato no GitHub.
+- A barra de cima cabe em celulares estreitos.
+
 ## v5.7 — 2026-12-11
 
 - Notas de versão: botão 📝 na barra de cima e arquivo CHANGELOG.md no GitHub.
