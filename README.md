@@ -1,4 +1,6 @@
-# Planejador de Breed – PokeMMO
+# Breed Planner – PokeMMO
+
+**Planejador de Breed** · versão 5.7
 
 Ferramenta de uma página só (HTML puro, sem instalação e sem servidor) para planejar árvores de breed de IVs no PokeMMO e em servidores com as mesmas regras.
 
@@ -39,12 +41,17 @@ Abra o `index.html` no navegador, ou acesse a versão publicada.
 
 A cada push no GitHub, a Vercel publica a versão nova sozinha.
 
+## Notas de versão
+
+Veja o [CHANGELOG.md](CHANGELOG.md), ou o botão 📝 na barra de cima do planejador.
+
 ## Estrutura
 
 ```
-index.html   o planejador inteiro (HTML, CSS e JavaScript)
-vercel.json  configuração da Vercel (site estático)
-README.md    este arquivo
+index.html     o planejador inteiro (HTML, CSS e JavaScript)
+vercel.json    configuração da Vercel (site estático)
+CHANGELOG.md   notas de versão
+README.md      este arquivo
 ```
 
 ---
