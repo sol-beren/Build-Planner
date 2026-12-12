@@ -2,6 +2,11 @@
 
 As mesmas notas aparecem no planejador, no botão 📝 da barra de cima (em português, inglês e chinês).
 
+## v5.9 — 2026-12-12
+
+- A mãe ★ que você já tem pode ter vários IVs 31 (por exemplo 2x31 ou 3x31): escolha os IVs nos botões. A árvore começa dela e os cruzamentos abaixo saem da conta.
+- Com natureza na árvore, uma mãe com 2 ou mais IVs precisa já ter a natureza para entrar inteira.
+
 ## v5.8 — 2026-12-11
 
 - Botão 💬 Feedback: o usuário manda bug, sugestão ou outro comentário direto para o criador (pelo Discord). Se o envio não funcionar, dá para abrir o relato no GitHub.
