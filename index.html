@@ -256,7 +256,7 @@ dialog{border:1px solid var(--bd);border-radius:14px;background:var(--card);colo
 <span class="sp"></span>
 <select id="prof" title="Perfil de breed: cada um tem o próprio alvo, Pokémon, itens e árvore" aria-label="Perfil de breed"></select>
 <button class="gen" id="gen2">Gerar árvore</button>
-<button id="fbB" title="Feedback">💬<span> Feedback</span></button><button id="nwB" title="Novidades">📝<span> v5.9</span></button><button id="hlp" title="Como funciona">?<span> Ajuda</span></button>
+<button id="fbB" title="Feedback">💬<span> Feedback</span></button><button id="nwB" title="Novidades">📝<span> v5.9.1</span></button><button id="hlp" title="Como funciona">?<span> Ajuda</span></button>
 <select id="langSel" class="langSel" title="Idioma / Language / 语言" aria-label="Idioma"><option value="pt">PT</option><option value="en">EN</option><option value="zh">中文</option></select><button id="thm" title="Alternar tema claro/escuro">🌙</button>
 </div></header>
 <div class="vbar"><div class="seg" id="viewSeg"><button type="button" data-v="main">Breed principal</button><button type="button" data-v="mini">Mini-árvore na sorte</button></div></div>
@@ -558,12 +558,17 @@ function makePlanner(){
   const spOk=m=>!sn||(m.sp?low(m.sp)===low(sn):low(m.name).includes(low(sn)));
   function evalTree(root,marks){const r=evalTree0(root,marks);r.mp=MULTI&&spineAt(root,MK)!==MULTI?1:0;return r}
   function evalTree0(root,marks){
-    const used=new Set();
+    // quadrados marcados e cadastrados: cada Pokémon cadastrado fica reservado para o quadrado dele,
+    // para um quadrado igual não "roubar" o Pokémon antes (ex.: dois 2x31 iguais do mesmo sexo)
+    const used=new Set(),placed=new Set();
+    if(marks)for(const kk in marks){const id=marks[kk];if(typeof id!=='number'||kk==='r'||!/^r[01]*$/.test(kk))continue;
+      let t=root;for(const ch of kk.slice(1)){if(!t||t.leaf){t=null;break}t=t.kids[+ch]}
+      const m=t&&mons.find(x=>x.id===id);if(m&&(m.mask&need(t))===need(t)&&(!t.nat||!t.leaf||low(m.nature)===low(nat)))used.add(id)}
   function cover(t,sp,isRoot,cons,k){
     const nm=need(t);let best=null;
     // quadrado que você marcou e cadastrou: o Pokémon cadastrado fica nesse quadrado
-    const pin=marks&&!isRoot&&typeof marks[k]==='number'?mons.find(x=>x.id===marks[k]&&!used.has(x.id)):null;
-    if(pin&&(pin.mask&nm)===nm&&(!t.nat||!t.leaf||low(pin.nature)===low(nat))){used.add(pin.id);t.have=pin;t.sgI=sp?tgInfo:MINF.get(pin.id);if(!sp)narrowTo(cons,t.sgI);return}
+    const pin=marks&&!isRoot&&typeof marks[k]==='number'?mons.find(x=>x.id===marks[k]&&!placed.has(x.id)):null;
+    if(pin&&(pin.mask&nm)===nm&&(!t.nat||!t.leaf||low(pin.nature)===low(nat))){used.add(pin.id);placed.add(pin.id);t.have=pin;t.sgI=sp?tgInfo:MINF.get(pin.id);if(!sp)narrowTo(cons,t.sgI);return}
     if(t.leaf&&t.nat&&momNat){t.have={id:'vm',name:sn||'Mãe ★',g:'F',mask:nm,nature:nat};t.sgI=tgInfo;return}
     if(t.leaf&&!t.nat&&sp&&wantMi!=null&&nm===(1<<wantMi)){t.have={id:'vmom',name:sn||'Mãe ★',g:'F',mask:nm,nature:''};t.sgI=tgInfo;return}
     for(const m of mons){
@@ -1718,8 +1723,11 @@ function dittoInit(){
   $('dtGo').onclick=dtGo}
 
 /*NOTES-BEGIN*/
-const APPV='5.9';
+const APPV='5.9.1';
 const NOTES=[
+{v:'5.9.1',d:'2026-12-15',pt:['Corrigido: ao marcar um quadrado e cadastrar o Pokémon, ele às vezes ia para outro quadrado igual (mesmos IVs e mesmo sexo). Agora ele fica sempre no quadrado que você marcou.'],
+ en:['Fixed: when you marked a square and registered the Pokémon, it sometimes went to another identical square (same IVs and gender). It now always stays in the square you marked.'],
+ zh:['修复：标记格子并登记宝可梦时，有时会被放到另一个相同的格子（个体值和性别相同）。现在会固定在你标记的格子里。']},
 {v:'5.9',d:'2026-12-12',pt:['A mãe ★ que você já tem pode ter vários IVs 31 (por exemplo 2x31 ou 3x31): escolha os IVs nos botões. A árvore começa dela e os cruzamentos abaixo saem da conta.','Com natureza na árvore, uma mãe com 2 ou mais IVs precisa já ter a natureza para entrar inteira.'],
  en:['The ★ mother you already have can have several 31 IVs (for example 2x31 or 3x31): pick the IVs with the buttons. The tree starts from her and the crosses below leave the count.','With a nature in the tree, a mother with 2 or more IVs must already have the nature to be used whole.'],
  zh:['你已有的 ★ 母方可以有多项 31 个体值（例如 2x31 或 3x31）：用按钮选择个体值。树会从她开始，下方的配对不再计算。','树中指定性格时，带 2 项或以上个体值的母方必须已带该性格才会整只使用。']},

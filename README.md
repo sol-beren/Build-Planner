@@ -1,6 +1,6 @@
 # Breed Planner – PokeMMO
 
-**Planejador de Breed** · versão 5.9
+**Planejador de Breed** · versão 5.9.1
 
 Ferramenta de uma página só (HTML puro, sem instalação e sem servidor) para planejar árvores de breed de IVs no PokeMMO e em servidores com as mesmas regras.
 

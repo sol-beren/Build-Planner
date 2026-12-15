@@ -2,6 +2,10 @@
 
 As mesmas notas aparecem no planejador, no botão 📝 da barra de cima (em português, inglês e chinês).
 
+## v5.9.1 — 2026-12-15
+
+- Corrigido: ao marcar um quadrado e cadastrar o Pokémon, ele às vezes ia para outro quadrado igual (mesmos IVs e mesmo sexo). Agora ele fica sempre no quadrado que você marcou.
+
 ## v5.9 — 2026-12-12
 
 - A mãe ★ que você já tem pode ter vários IVs 31 (por exemplo 2x31 ou 3x31): escolha os IVs nos botões. A árvore começa dela e os cruzamentos abaixo saem da conta.
