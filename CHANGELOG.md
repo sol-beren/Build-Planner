@@ -2,6 +2,10 @@
 
 As mesmas notas aparecem no planejador, no botão 📝 da barra de cima (em português, inglês e chinês).
 
+## v5.9.2 — 2026-12-15
+
+- Corrigido: ao trocar o IV da mãe ★ que você já tem, a árvore continuava com a mãe antiga. Agora ela é refeita a partir da mãe nova, e a anterior fica guardada. Se você já marcou quadrados, o planejador avisa e só refaz quando você clicar.
+
 ## v5.9.1 — 2026-12-15
 
 - Corrigido: ao marcar um quadrado e cadastrar o Pokémon, ele às vezes ia para outro quadrado igual (mesmos IVs e mesmo sexo). Agora ele fica sempre no quadrado que você marcou.
