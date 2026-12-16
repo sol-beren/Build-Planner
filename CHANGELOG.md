@@ -2,6 +2,10 @@
 
 As mesmas notas aparecem no planejador, no botão 📝 da barra de cima (em português, inglês e chinês).
 
+## v5.9.3 — 2026-12-16
+
+- Corrigido: o CSV com os números não muda mais os Pokémon de aba no jogo. Só o apelido muda. A opção de organizar as abas saiu.
+
 ## v5.9.2 — 2026-12-15
 
 - Corrigido: ao trocar o IV da mãe ★ que você já tem, a árvore continuava com a mãe antiga. Agora ela é refeita a partir da mãe nova, e a anterior fica guardada. Se você já marcou quadrados, o planejador avisa e só refaz quando você clicar.
