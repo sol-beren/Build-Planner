@@ -2,6 +2,11 @@
 
 As mesmas notas aparecem no planejador, no botão 📝 da barra de cima (em português, inglês e chinês).
 
+## v5.9.4 — 2026-12-16
+
+- Meus Pokémon: a ordem "Uso e número" mostra primeiro os usados na árvore, do 001 em diante, e depois os outros. A ordem escolhida continua depois de recarregar a página.
+- Corrigido: os IVs ficavam por cima do símbolo de sexo na lista.
+
 ## v5.9.3 — 2026-12-16
 
 - Corrigido: o CSV com os números não muda mais os Pokémon de aba no jogo. Só o apelido muda. A opção de organizar as abas saiu.
